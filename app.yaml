@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: go-fiber-app
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: 'https://github.com/R4P8/kubernetes-fiber.git'
+    targetRevision: main
+    path: go-fiber
+  destination:
+    server: 'https://kubernetes.default.svc'
+    namespace: go-fiber
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+
